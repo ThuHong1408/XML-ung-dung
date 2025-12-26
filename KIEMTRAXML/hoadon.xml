@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE invoice SYSTEM "hoadon.dtd">
+<invoice>
+    <invoiceNumber>12345</invoiceNumber>
+    <customerName>Nguyễn Văn A</customerName>
+    <date>2020-06-01</date>
+
+    <services>
+        <service>
+            <name>Thuê phòng</name>
+            <type>A</type>
+            <quantity unit="ngày">4</quantity>
+            <unitPrice>600000</unitPrice>
+            <amount>2400000</amount>
+        </service>
+
+        <service>
+            <name>Thuê xe</name>
+            <type>4 chỗ</type>
+            <quantity unit="giờ">5</quantity>
+            <unitPrice>150000</unitPrice>
+            <amount>750000</amount>
+        </service>
+
+        <service>
+            <name>Điện thoại</name>
+            <type>1</type>
+            <quantity unit="phút">10</quantity>
+            <unitPrice>50000</unitPrice>
+            <amount>500000</amount>
+        </service>
+    </services>
+
+    <total>3650000</total>
+</invoice>

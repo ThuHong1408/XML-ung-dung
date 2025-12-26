@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://example.org/donhang"
+           xmlns="http://example.org/donhang"
+           elementFormDefault="qualified">
+
+  <!-- Phần tử gốc: Danh sách đơn hàng -->
+  <xs:element name="DanhSachDonHang">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="DonHang" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+
+              <!-- Ngày đặt hàng -->
+              <xs:element name="NgayDat" type="xs:date"/>
+
+              <!-- Thông tin khách hàng -->
+              <xs:element name="KhachHang">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="HoTen" type="xs:string"/>
+                    <xs:element name="DiaChi" type="xs:string"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+
+              <!-- Danh sách sản phẩm -->
+              <xs:element name="DanhSachSanPham">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="SanPham" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="TenSanPham" type="xs:string"/>
+                          <xs:element name="SoLuong">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:positiveInteger">
+                                <xs:minInclusive value="1"/>
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="GiaTien" type="xs:decimal"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+
+              <!-- Ghi chú (không bắt buộc) -->
+              <xs:element name="GhiChu" type="xs:string" minOccurs="0"/>
+
+            </xs:sequence>
+
+            <!-- Mã đơn hàng: bắt buộc, đúng 6 ký tự -->
+            <xs:attribute name="MaDonHang" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:pattern value="[A-Za-z0-9]{6}"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

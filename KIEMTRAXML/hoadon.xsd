@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <xs:annotation>
+        <xs:documentation>
+            XML Schema cho hóa đơn khách sạn.
+            Quy ước:
+            - invoiceNumber: xs:positiveInteger
+            - date: xs:date
+            - quantity: xs:positiveInteger (có attribute unit)
+            - unitPrice, amount, total: xs:nonNegativeInteger
+            - type: xs:string (tùy chọn)
+            Lưu ý: total phải bằng tổng services/service/amount (ghi chú; XSD không tự xử lý ràng buộc này).
+        </xs:documentation>
+    </xs:annotation>
+
+    <!-- Phần tử gốc -->
+    <xs:element name="invoice">
+        <xs:complexType>
+            <xs:sequence>
+
+                <!-- Số hóa đơn -->
+                <xs:element name="invoiceNumber" type="xs:positiveInteger"/>
+
+                <!-- Tên khách hàng -->
+                <xs:element name="customerName" type="xs:string"/>
+
+                <!-- Ngày lập -->
+                <xs:element name="date" type="xs:date"/>
+
+                <!-- Danh sách dịch vụ -->
+                <xs:element name="services">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="service" maxOccurs="unbounded">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="name" type="xs:string"/>
+                                        <xs:element name="type" type="xs:string" minOccurs="0"/>
+                                        <xs:element name="quantity">
+                                            <xs:complexType>
+                                                <xs:simpleContent>
+                                                    <xs:extension base="xs:positiveInteger">
+                                                        <xs:attribute name="unit" type="xs:string" use="optional"/>
+                                                    </xs:extension>
+                                                </xs:simpleContent>
+                                            </xs:complexType>
+                                        </xs:element>
+                                        <xs:element name="unitPrice" type="xs:nonNegativeInteger"/>
+                                        <xs:element name="amount" type="xs:nonNegativeInteger"/>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+
+                <!-- Tổng tiền -->
+                <xs:element name="total" type="xs:nonNegativeInteger"/>
+
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

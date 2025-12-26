@@ -1,0 +1,16 @@
+<!ELEMENT invoice (invoiceNumber, customerName, date, services, total)>
+<!ELEMENT invoiceNumber (#PCDATA)>
+<!ELEMENT customerName (#PCDATA)>
+<!ELEMENT date (#PCDATA)>
+<!ELEMENT total (#PCDATA)>
+
+<!ELEMENT services (service+)>
+
+<!ELEMENT service (name, type?, quantity, unitPrice, amount)>
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT type (#PCDATA)>
+<!ELEMENT quantity (#PCDATA)>
+<!ATTLIST quantity unit CDATA #IMPLIED>
+
+<!ELEMENT unitPrice (#PCDATA)>
+<!ELEMENT amount (#PCDATA)>

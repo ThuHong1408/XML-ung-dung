@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachDonHang xmlns="http://example.org/donhang"
+                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                 xsi:schemaLocation="http://example.org/donhang donhang.xsd">
+
+  <DonHang MaDonHang="DH1234">
+    <NgayDat>2025-10-22</NgayDat>
+    <KhachHang>
+      <HoTen>Nguyễn Văn A</HoTen>
+      <DiaChi>12 Nguyễn Huệ, Hà Nội</DiaChi>
+    </KhachHang>
+    <DanhSachSanPham>
+      <SanPham>
+        <TenSanPham>Áo thun</TenSanPham>
+        <SoLuong>2</SoLuong>
+        <GiaTien>150000.00</GiaTien>
+      </SanPham>
+      <SanPham>
+        <TenSanPham>Quần jean</TenSanPham>
+        <SoLuong>1</SoLuong>
+        <GiaTien>350000.00</GiaTien>
+      </SanPham>
+    </DanhSachSanPham>
+    <GhiChu>Giao hàng trong ngày</GhiChu>
+  </DonHang>
+
+  <DonHang MaDonHang="DH5678">
+    <NgayDat>2025-10-23</NgayDat>
+    <KhachHang>
+      <HoTen>Trần Thị B</HoTen>
+      <DiaChi>45 Lý Thường Kiệt, TP HCM</DiaChi>
+    </KhachHang>
+    <DanhSachSanPham>
+      <SanPham>
+        <TenSanPham>Giày thể thao</TenSanPham>
+        <SoLuong>1</SoLuong>
+        <GiaTien>550000.00</GiaTien>
+      </SanPham>
+    </DanhSachSanPham>
+  </DonHang>
+
+</DanhSachDonHang>
